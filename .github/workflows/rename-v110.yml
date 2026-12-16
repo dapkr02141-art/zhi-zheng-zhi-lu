@@ -1,0 +1,18 @@
+name: Rename v1.1.0
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace index.html
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm index.html
+          mv zhi-zheng-zhi-lu-gong-kai-ban.html index.html
+          git add -A
+          git commit -m "v1.1.0：修憲擴充、大地圖省制聯邦制、支持率平衡"
+          git push
